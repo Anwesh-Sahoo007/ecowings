@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoWings — Sustainable Indian Agriculture</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231B7A43'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+  <header id="ew-navbar" class="ew-navbar">
+    <div class="ew-navbar-inner">
+      <a class="ew-brand" href="/">
+        <span class="ew-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span>EcoWings<span class="ew-brand-sub">Sustainable Indian Agriculture</span></span>
+      </a>
+      <div class="ew-nav-menu" id="ew-nav-menu">
+        <nav class="ew-nav-links" aria-label="Primary Navigation">
+          <a class="ew-nav-link active" href="/">Home</a>
+          <a class="ew-nav-link" href="/forum">Community Forum</a>
+          <a class="ew-nav-link" href="/booking">Book Service</a>
+          <a class="ew-nav-link" href="/soil-dashboard">Soil Dashboard</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero Section -->
+    <section class="ew-landing-hero" id="hero" aria-labelledby="hero-heading">
+      <div class="ew-landing-ribbon-layer" aria-hidden="true">
+        <div class="ew-landing-ribbon-stripe ew-landing-ribbon-stripe--green"></div>
+        <div class="ew-landing-ribbon-stripe ew-landing-ribbon-stripe--emerald"></div>
+        <div class="ew-landing-ribbon-stripe ew-landing-ribbon-stripe--amber"></div>
+        <div class="ew-landing-ribbon-stripe ew-landing-ribbon-stripe--teal"></div>
+      </div>
+
+      <div class="ew-container ew-landing-hero-content">
+        <div class="ew-landing-hero-grid">
+          <div>
+            <div class="ew-ribbon ew-ribbon--emerald ew-landing-eyebrow">
+              Sustainable Indian Agriculture &middot; Capability Showcase
+            </div>
+            <h1 class="ew-landing-hero-title" id="hero-heading">
+              Precision Soil Health, Bilingual Peer Learning &amp; Drone Field Services for India
+            </h1>
+            <p class="ew-landing-hero-subtitle">
+              <strong>EcoWings</strong> is a digital agronomy companion and precision field-service
+              coordination platform built for Indian farmers, agricultural experts, mentors, and
+              customer relationship managers. Compare soil telemetry against Indian safe limits,
+              collaborate in English and हिंदी across 37 national and state forums, and book
+              doorstep soil testing or drone and machinery spraying with ease.
+            </p>
+            <div class="ew-landing-cta-group">
+              <a class="ew-btn ew-btn-primary" href="/soil-dashboard">Open Soil Dashboard</a>
+              <a class="ew-btn ew-btn-secondary" href="/forum">Explore Community Forum</a>
+              <a class="ew-btn ew-btn-outline" href="/booking">Book Spraying &amp; Testing</a>
+              <button
+                type="button"
+                class="ew-btn ew-btn-outline"
+                id="ew-hero-role-btn"
+                data-open-role-modal
+              >
+                Switch Role / Demo Login
+              </button>
+            </div>
+          </div>
+
+          <aside class="ew-card ew-landing-hero-card" aria-label="EcoWings Platform Overview">
+            <div class="ew-card-header">
+              <h2 class="ew-card-title">Three Integrated Pillars</h2>
+              <span class="ew-badge ew-badge-optimal">Live Prototype</span>
+            </div>
+            <div class="ew-card-body">
+              <ul class="ew-landing-pillar-mini-list">
+                <li class="ew-landing-pillar-mini-item">
+                  <span class="ew-landing-pillar-mini-num" aria-hidden="true">1</span>
+                  <div>
+                    <strong>37 Bilingual Forum Channels</strong>
+                    <div style="font-size:0.9rem;color:var(--text-secondary);">
+                      Pan-India + 28 States + 8 UTs supporting English &amp; हिंदी (Devanagari UTF-8).
+                    </div>
+                  </div>
+                </li>
+                <li class="ew-landing-pillar-mini-item">
+                  <span class="ew-landing-pillar-mini-num" aria-hidden="true">2</span>
+                  <div>
+                    <strong>3-Column Soil Health Dashboard</strong>
+                    <div style="font-size:0.9rem;color:var(--text-secondary);">
+                      Sensor &amp; manual entry matched with ICAR Soil Health Card limits and exact fertilizer math.
+                    </div>
+                  </div>
+                </li>
+                <li class="ew-landing-pillar-mini-item">
+                  <span class="ew-landing-pillar-mini-num" aria-hidden="true">3</span>
+                  <div>
+                    <strong>Drone &amp; Machinery Booking + CRM</strong>
+                    <div style="font-size:0.9rem;color:var(--text-secondary);">
+                      Doorstep service scheduling backed by 3 isolated, readable SQLite &amp; JSON databases.
+                    </div>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="ew-landing-role-status" id="ew-landing-role-status" aria-live="polite">
+                <div class="ew-landing-role-status-row">
+                  <span class="ew-landing-role-status-label">Active Demo View</span>
+                  <span class="ew-role-badge ew-role-guest">Guest</span>
+                </div>
+                <div style="font-size:0.9rem;color:var(--text-secondary);">
+                  Signed in as <strong>Guest Visitor</strong>. Switch between Farmer, Admin / CRM, Expert, and Mentor accounts.
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    class="ew-btn ew-btn-outline ew-btn-sm"
+                    data-open-role-modal
+                  >
+                    Choose Stakeholder Role
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capability Ribbon Strip -->
+    <div class="ew-ribbon-band" aria-label="Platform Highlights">
+      <div class="ew-container ew-landing-strip-items">
+        <span class="ew-landing-strip-item">
+          <span class="ew-landing-strip-dot" aria-hidden="true"></span>
+          37 Bilingual Channels (English + हिंदी)
+        </span>
+        <span class="ew-landing-strip-item">
+          <span class="ew-landing-strip-dot" aria-hidden="true"></span>
+          ICAR Soil Health Card Limits
+        </span>
+        <span class="ew-landing-strip-item">
+          <span class="ew-landing-strip-dot" aria-hidden="true"></span>
+          Precision Drone &amp; Machinery Spraying
+        </span>
+        <span class="ew-landing-strip-item">
+          <span class="ew-landing-strip-dot" aria-hidden="true"></span>
+          3 Isolated SQLite &amp; JSON Databases
+        </span>
+      </div>
+    </div>
+
+    <!-- 2. Vision & Mission -->
+    <section class="ew-section ew-landing-band-surface" id="vision-mission" aria-labelledby="vision-mission-heading">
+      <div class="ew-container">
+        <div class="ew-landing-section-header">
+          <span class="ew-landing-section-kicker">Our Purpose</span>
+          <h2 class="ew-landing-section-title" id="vision-mission-heading">Vision &amp; Mission</h2>
+          <p class="ew-landing-section-desc">
+            Every workflow inside EcoWings is designed around farmer accessibility, soil longevity,
+            and practical regional coordination across India.
+          </p>
+        </div>
+
+        <div class="ew-grid-2">
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">Our Vision</h3>
+              <span class="ew-badge ew-badge-optimal">Long-Term Ecosystem</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <div class="ew-ribbon ew-ribbon--green ew-landing-ribbon-box">
+                <p style="margin:0;color:var(--text-primary);">
+                  To build a resilient, soil-healthy, and precision-enabled Indian agricultural
+                  ecosystem where every farmer&mdash;regardless of landholding size or
+                  region&mdash;makes data-backed nutrient decisions, collaborates effortlessly across
+                  state boundaries, and accesses safe, affordable precision field services.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">Our Mission</h3>
+              <span class="ew-badge ew-role-expert">Action Pillars</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <div class="ew-ribbon ew-ribbon--teal ew-landing-ribbon-box">
+                <p style="margin:0 0 0.35rem;color:var(--text-primary);">
+                  To democratize soil diagnostics, regional peer-to-expert coordination, and precision
+                  drone and machinery spraying across India by:
+                </p>
+                <ul class="ew-landing-list">
+                  <li>
+                    Replacing habitual blanket fertilizer overuse with transparent, crop-specific,
+                    ICAR-aligned nutrient recommendations.
+                  </li>
+                  <li>
+                    Bridging farmers, agricultural scientists, and rural mentors through bilingual
+                    (English &amp; हिंदी) Pan-India and state-wise knowledge channels.
+                  </li>
+                  <li>
+                    Delivering reliable doorstep soil testing and precision spraying services managed
+                    through accountable, privacy-preserving CRM workflows.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What EcoWings Is -->
+    <section class="ew-section" id="what-is-ecowings" aria-labelledby="what-is-heading">
+      <div class="ew-container">
+        <div class="ew-landing-section-header">
+          <span class="ew-landing-section-kicker">Platform Identity</span>
+          <h2 class="ew-landing-section-title" id="what-is-heading">What EcoWings Is</h2>
+          <p class="ew-landing-section-desc">
+            EcoWings is both a <strong>digital agronomy companion</strong> and a
+            <strong>field-service coordination platform</strong> built specifically for Indian
+            cropping systems, soil types, and regional realities.
+          </p>
+        </div>
+
+        <div class="ew-ribbon ew-ribbon--emerald" style="margin-bottom:1.5rem;">
+          Rather than forcing farmers to juggle disconnected lab reports, unverified chat groups,
+          and unreliable local spray contractors, EcoWings brings verified bilingual guidance,
+          three-column soil health analytics, and doorstep service booking together under one
+          beginner-friendly interface.
+        </div>
+
+        <div class="ew-grid-3">
+          <div class="ew-stat-card">
+            <div class="ew-stat-label">Regional Coverage</div>
+            <div class="ew-stat-value">37 Channels</div>
+            <p style="margin:0.4rem 0 0;font-size:0.92rem;color:var(--text-secondary);">
+              Pan-India national forum plus dedicated channels for all 28 States and 8 Union
+              Territories in English and Hindi.
+            </p>
+          </div>
+          <div class="ew-stat-card">
+            <div class="ew-stat-label">Agronomy Benchmark</div>
+            <div class="ew-stat-value">ICAR SHC Limits</div>
+            <p style="margin:0.4rem 0 0;font-size:0.92rem;color:var(--text-secondary);">
+              Evaluates NPK, pH, EC, moisture, humidity, and temperature across 6 Indian soil groups
+              and major crops.
+            </p>
+          </div>
+          <div class="ew-stat-card">
+            <div class="ew-stat-label">Data Governance</div>
+            <div class="ew-stat-value">3 Isolated Databases</div>
+            <p style="margin:0.4rem 0 0;font-size:0.92rem;color:var(--text-secondary);">
+              Physically separate SQLite &amp; UTF-8 JSON stores for service bookings, soil health
+              analytics, and community forum records.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Who It Helps & How -->
+    <section class="ew-section ew-landing-band-surface" id="who-it-helps" aria-labelledby="who-helps-heading">
+      <div class="ew-container">
+        <div class="ew-landing-section-header">
+          <span class="ew-landing-section-kicker">Stakeholder Ecosystem</span>
+          <h2 class="ew-landing-section-title" id="who-helps-heading">Who EcoWings Helps &amp; How</h2>
+          <p class="ew-landing-section-desc">
+            Designed around four real agricultural roles&mdash;test any stakeholder perspective
+            directly using our built-in preset role switcher.
+          </p>
+        </div>
+
+        <div class="ew-grid-2">
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">Farmers</h3>
+              <span class="ew-role-badge ew-role-farmer">Farmer Role</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <p style="margin:0;color:var(--text-secondary);">
+                Gain instant, crop-specific fertilizer savings; ask questions in Hindi or English in
+                regional state forums; and book doorstep soil testing or drone and machinery
+                spraying with clear confirmation IDs.
+              </p>
+              <div class="ew-landing-card-actions">
+                <a class="ew-btn ew-btn-secondary ew-btn-sm" href="/booking">Book Field Service</a>
+                <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-open-role-modal>
+                  Try Farmer Account
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">Agricultural Experts</h3>
+              <span class="ew-role-badge ew-role-expert">Expert Role</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <p style="margin:0;color:var(--text-secondary);">
+                Share evidence-based ICAR nutrient and crop-protection guidance across Pan-India and
+                state-wise channels, reply directly to farmer questions in English or हिंदी, and
+                guide sustainable input reduction.
+              </p>
+              <div class="ew-landing-card-actions">
+                <a class="ew-btn ew-btn-secondary ew-btn-sm" href="/forum">Answer in Forum</a>
+                <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-open-role-modal>
+                  Try Expert Account
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">Mentors &amp; FPO Leaders</h3>
+              <span class="ew-role-badge ew-role-mentor">Mentor Role</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <p style="margin:0;color:var(--text-secondary);">
+                Coordinate regional farmer clusters, promote balanced soil-test-driven practices, and
+                share field-tested Kharif and Rabi spraying schedules in local state forums.
+              </p>
+              <div class="ew-landing-card-actions">
+                <a class="ew-btn ew-btn-secondary ew-btn-sm" href="/forum">Browse State Channels</a>
+                <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-open-role-modal>
+                  Try Mentor Account
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">EcoWings Admins / CRMs</h3>
+              <span class="ew-role-badge ew-role-admin">Admin / CRM Role</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <p style="margin:0;color:var(--text-secondary);">
+                Manage restricted booking follow-up queues from Pending through Confirmed, Scheduled,
+                and Completed states, and review regional soil analytics records for data-driven
+                field operations.
+              </p>
+              <div class="ew-landing-card-actions">
+                <a class="ew-btn ew-btn-secondary ew-btn-sm" href="/soil-dashboard">View Soil Analytics</a>
+                <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-open-role-modal>
+                  Try Admin / CRM Account
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Indian Agricultural Problems We Solve -->
+    <section class="ew-section" id="problems-solved" aria-labelledby="problems-heading">
+      <div class="ew-container">
+        <div class="ew-landing-section-header">
+          <span class="ew-landing-section-kicker">Core Challenges Addressed</span>
+          <h2 class="ew-landing-section-title" id="problems-heading">
+            Indian Agricultural Problems We Solve
+          </h2>
+          <p class="ew-landing-section-desc">
+            Across smallholder and commercial farms in India, three interlinked bottlenecks erode
+            soil health, farmer margins, and rural safety.
+          </p>
+        </div>
+
+        <div class="ew-grid-3">
+          <article class="ew-card ew-landing-card ew-landing-problem-card">
+            <div class="ew-card-body ew-landing-card-body">
+              <div class="ew-ribbon ew-ribbon--green ew-landing-problem-ribbon">
+                <strong>Problem 01 &middot; Soil &amp; Input Health</strong>
+              </div>
+              <h3 class="ew-card-title">Excessive Fertilizer Dependency &amp; Soil Degradation</h3>
+              <p style="margin:0;color:var(--text-secondary);">
+                Habitual blanket application of Urea and DAP without soil testing causes nutrient
+                imbalances, declining soil organic fertility, rising electrical conductivity (EC), pH
+                drift, and avoidable input expenditure.
+              </p>
+            </div>
+          </article>
+
+          <article class="ew-card ew-landing-card ew-landing-problem-card ew-landing-problem-card--teal">
+            <div class="ew-card-body ew-landing-card-body">
+              <div class="ew-ribbon ew-ribbon--teal ew-landing-problem-ribbon">
+                <strong>Problem 02 &middot; Knowledge Isolation</strong>
+              </div>
+              <h3 class="ew-card-title">Lack of Peer &amp; State-Level Expert Coordination</h3>
+              <p style="margin:0;color:var(--text-secondary);">
+                Farmers across diverse Indian agro-climatic zones struggle to find verified,
+                crop-relevant guidance in Hindi or English from agricultural experts, experienced
+                mentors, and peers facing similar local conditions.
+              </p>
+            </div>
+          </article>
+
+          <article class="ew-card ew-landing-card ew-landing-problem-card ew-landing-problem-card--amber">
+            <div class="ew-card-body ew-landing-card-body">
+              <div class="ew-ribbon ew-ribbon--amber ew-landing-problem-ribbon">
+                <strong>Problem 03 &middot; Field Operations</strong>
+              </div>
+              <h3 class="ew-card-title">High Manual Spraying Costs, Labour Shortages &amp; Exposure Risks</h3>
+              <p style="margin:0;color:var(--text-secondary);">
+                Manual knapsack spraying during peak Kharif and Rabi windows is slow,
+                labour-intensive, uneven in droplet coverage, wastes water and agrochemicals, and
+                exposes farm workers to direct chemical contact.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Services & Solutions Provided -->
+    <section class="ew-section ew-landing-band-surface" id="services-solutions" aria-labelledby="services-heading">
+      <div class="ew-container">
+        <div class="ew-landing-section-header">
+          <span class="ew-landing-section-kicker">Working Modules</span>
+          <h2 class="ew-landing-section-title" id="services-heading">
+            Services &amp; Solutions Provided
+          </h2>
+          <p class="ew-landing-section-desc">
+            Explore all three working prototype modules directly from this showcase.
+          </p>
+        </div>
+
+        <div class="ew-grid-3">
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">Community Forum</h3>
+              <span class="ew-badge ew-badge-optimal">37 Channels</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <p style="margin:0;color:var(--text-secondary);">
+                Pan-India and state-wise peer coordination across all 28 States and 8 Union
+                Territories. Create questions and post replies in both <strong>English</strong> and
+                <strong>हिंदी (Devanagari UTF-8)</strong> with persistent storage.
+              </p>
+              <div class="ew-landing-card-actions">
+                <a class="ew-btn ew-btn-primary" href="/forum">Open Community Forum</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">3-Column Soil Health Dashboard</h3>
+              <span class="ew-badge ew-role-expert">ICAR Limits</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <ul class="ew-landing-list" style="font-size:0.93rem;">
+                <li>
+                  <strong>Column 1:</strong> Live/simulated sensor readings &amp; manual entry by soil
+                  type, land area, and target crop (NPK, pH, EC, moisture, humidity, temperature).
+                </li>
+                <li>
+                  <strong>Column 2:</strong> Indian Council of Agricultural Research (ICAR) safe
+                  limits and agronomic prototype thresholds.
+                </li>
+                <li>
+                  <strong>Column 3:</strong> Recommended actions, suitable produce, and exact Urea,
+                  DAP, MOP, Lime, Gypsum, Zinc Sulphate &amp; Nano Urea quantities.
+                </li>
+              </ul>
+              <div class="ew-landing-card-actions">
+                <a class="ew-btn ew-btn-primary" href="/soil-dashboard">Open Soil Dashboard</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ew-card ew-landing-card">
+            <div class="ew-card-header">
+              <h3 class="ew-card-title">Precision Spraying &amp; Soil Testing</h3>
+              <span class="ew-badge ew-status-scheduled">Booking + CRM</span>
+            </div>
+            <div class="ew-card-body ew-landing-card-body">
+              <p style="margin:0;color:var(--text-secondary);">
+                Book doorstep soil testing, precision drone spraying, precision machinery spraying,
+                or combined field packages with Indian land location details. Stored cleanly in a
+                dedicated booking database accessible only to Admin/CRM teams for follow-ups.
+              </p>
+              <div class="ew-landing-card-actions">
+                <a class="ew-btn ew-btn-primary" href="/booking">Book Drone &amp; Testing</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Why Join This Movement -->
+    <section class="ew-section" id="why-join" aria-labelledby="why-join-heading">
+      <div class="ew-container">
+        <div class="ew-landing-section-header">
+          <span class="ew-landing-section-kicker">Join EcoWings</span>
+          <h2 class="ew-landing-section-title" id="why-join-heading">
+            Why Join the EcoWings Movement
+          </h2>
+          <p class="ew-landing-section-desc">
+            Whether you cultivate a single acre, advise regional growers, or coordinate field teams,
+            every interaction strengthens sustainable Indian farming.
+          </p>
+        </div>
+
+        <div class="ew-grid-2">
+          <div class="ew-ribbon ew-ribbon--green ew-landing-ribbon-box">
+            <h3 class="ew-card-title">Measurable Cost &amp; Chemical Savings</h3>
+            <p style="margin:0;color:var(--text-secondary);">
+              Precision nutrient budgeting prevents wasteful Urea and DAP over-application, lowers
+              input expenses per acre, and protects long-term soil organic productivity.
+            </p>
+          </div>
+
+          <div class="ew-ribbon ew-ribbon--teal ew-landing-ribbon-box">
+            <h3 class="ew-card-title">Safer, Faster Field Operations</h3>
+            <p style="margin:0;color:var(--text-secondary);">
+              Precision drone and machinery spraying reduce water consumption, finish peak-season
+              coverage faster, and keep farm workers away from direct agrochemical exposure.
+            </p>
+          </div>
+
+          <div class="ew-ribbon ew-ribbon--emerald ew-landing-ribbon-box">
+            <h3 class="ew-card-title">Farmer-First Simplicity</h3>
+            <p style="margin:0;color:var(--text-secondary);">
+              Built with clutter-free screens, clear Low/Optimal/High visual badges, bilingual
+              English and हिंदी support, and instant simulated sensor fallback when offline.
+            </p>
+          </div>
+
+          <div class="ew-ribbon ew-ribbon--amber ew-landing-ribbon-box">
+            <h3 class="ew-card-title">Collaborative Rural Impact</h3>
+            <p style="margin:0;color:var(--text-secondary);">
+              Every soil test logged and every question answered builds a shared, state-aware
+              knowledge network connecting farmers, experts, mentors, and service teams.
+            </p>
+          </div>
+        </div>
+
+        <div class="ew-landing-closing-band">
+          <div class="ew-landing-closing-copy">
+            <h3>Ready to Explore EcoWings in Action?</h3>
+            <p>
+              Launch the three-column soil analyzer, join a regional forum thread, book precision
+              field spraying, or switch into the Admin/CRM view to inspect clean operational queues.
+            </p>
+          </div>
+          <div class="ew-landing-cta-group">
+            <a class="ew-btn ew-btn-primary" href="/soil-dashboard">Analyze Soil Health</a>
+            <a class="ew-btn ew-btn-secondary" href="/forum">Visit Forum</a>
+            <a class="ew-btn ew-btn-outline" href="/booking">Book Service</a>
+            <button type="button" class="ew-btn ew-btn-outline" data-open-role-modal>
+              Switch Role
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ew-footer">
+    <div class="ew-container ew-landing-footer-inner">
+      <div>
+        <strong style="color:var(--green-900);">EcoWings</strong> &mdash; Sustainable Indian Agriculture
+        <div style="margin-top:0.25rem;color:var(--text-muted);font-size:0.85rem;">
+          Digital agronomy companion, bilingual community forum, and precision drone/machinery field-service prototype.
+        </div>
+      </div>
+      <nav class="ew-landing-footer-links" aria-label="Footer Navigation">
+        <a href="/">Home</a>
+        <a href="/forum">Community Forum</a>
+        <a href="/soil-dashboard">Soil Dashboard</a>
+        <a href="/booking">Book Service</a>
+        <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-open-role-modal>
+          Switch Role / Login
+        </button>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function getRoleBadgeClass(role) {
+        if (role === 'admin' || role === 'farmer' || role === 'expert' || role === 'mentor') {
+          return 'ew-role-' + role;
+        }
+        return 'ew-role-guest';
+      }
+
+      function updateRoleStatus(user) {
+        var box = document.getElementById('ew-landing-role-status');
+        if (!box || !window.EcoWings) {
+          return;
+        }
+        var role = user ? user.role : 'guest';
+        var roleLabel = window.EcoWings.getRoleLabel(role);
+        var badgeClass = getRoleBadgeClass(role);
+        var escapeHtml = window.EcoWings.escapeHtml;
+
+        var summaryHtml;
+        if (user) {
+          summaryHtml =
+            'Signed in as <strong>' +
+            escapeHtml(user.name) +
+            '</strong> (' +
+            escapeHtml(user.state || 'India') +
+            ').';
+        } else {
+          summaryHtml =
+            'Signed in as <strong>Guest Visitor</strong>. Switch between Farmer, Admin / CRM, Expert, and Mentor accounts.';
+        }
+
+        var actionHtml =
+          role === 'admin'
+            ? '<a class="ew-btn ew-btn-primary ew-btn-sm" href="/booking">Open Admin/CRM Queue</a>' +
+              '<a class="ew-btn ew-btn-secondary ew-btn-sm" href="/soil-dashboard">Open Soil Analytics</a>'
+            : '<button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-open-role-modal>Choose Stakeholder Role</button>';
+
+        box.innerHTML =
+          '<div class="ew-landing-role-status-row">' +
+          '  <span class="ew-landing-role-status-label">Active Demo View</span>' +
+          '  <span class="ew-role-badge ' + escapeHtml(badgeClass) + '">' + escapeHtml(roleLabel) + '</span>' +
+          '</div>' +
+          '<div style="font-size:0.9rem;color:var(--text-secondary);">' + summaryHtml + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;">' + actionHtml + '</div>';
+
+        bindRoleModalTriggers(box);
+      }
+
+      function bindRoleModalTriggers(root) {
+        var scope = root || document;
+        var triggers = scope.querySelectorAll('[data-open-role-modal]');
+        triggers.forEach(function (btn) {
+          if (btn.dataset.roleModalBound === '1') {
+            return;
+          }
+          btn.dataset.roleModalBound = '1';
+          btn.addEventListener('click', function () {
+            if (window.EcoWings && typeof window.EcoWings.openAuthModal === 'function') {
+              window.EcoWings.openAuthModal();
+            }
+          });
+        });
+      }
+
+      function initLanding() {
+        bindRoleModalTriggers(document);
+        if (window.EcoWings && typeof window.EcoWings.onAuthChange === 'function') {
+          window.EcoWings.onAuthChange(updateRoleStatus, { immediate: true });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLanding);
+      } else {
+        initLanding();
+      }
+    })();
+  </script>
+</body>
+</html>

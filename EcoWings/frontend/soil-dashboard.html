@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soil Health Dashboard &amp; Analytics — EcoWings</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B7A43' stroke-width='2.2'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .ew-soil-grid {
+      align-items: start;
+    }
+
+    .ew-soil-grid > .ew-card {
+      min-width: 0;
+    }
+
+    .ew-mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ew-mode-btn {
+      min-height: 38px;
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ew-mode-btn.active {
+      background: var(--green-700);
+      color: #FFFFFF;
+      border-color: var(--green-700);
+    }
+
+    .ew-sensor-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--ribbon-green);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ew-sensor-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .ew-sensor-note {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .ew-soil-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .ew-soil-subgrid .ew-form-group {
+      margin-bottom: 0;
+    }
+
+    .ew-param-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .ew-param-grid .ew-form-group {
+      margin-bottom: 0;
+    }
+
+    .ew-param-unit {
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .ew-soil-section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--green-900);
+      margin: 1rem 0 0.55rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ew-soil-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    .ew-soil-actions .ew-btn {
+      width: 100%;
+    }
+
+    .ew-limit-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+
+    .ew-source-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .ew-source-icar {
+      background: #EEFDF3;
+      color: var(--green-900);
+      border-color: var(--border-strong);
+    }
+
+    .ew-source-proto {
+      background: rgba(20, 184, 166, 0.12);
+      color: #115E59;
+      border-color: rgba(20, 184, 166, 0.35);
+    }
+
+    .ew-limit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .ew-limit-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.8rem;
+    }
+
+    .ew-limit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .ew-limit-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .ew-limit-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .ew-limit-reading {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--green-900);
+    }
+
+    .ew-limit-safe-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .ew-range-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2ECE5;
+      margin: 0.4rem 0 0.35rem;
+      overflow: visible;
+    }
+
+    .ew-range-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.42);
+    }
+
+    .ew-range-marker {
+      position: absolute;
+      top: 50%;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(15, 41, 26, 0.35);
+    }
+
+    .ew-range-marker--optimal {
+      background: #15803D;
+    }
+
+    .ew-range-marker--low {
+      background: #CA8A04;
+    }
+
+    .ew-range-marker--high {
+      background: #DC2626;
+    }
+
+    .ew-limit-guidance {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .ew-savings-banner {
+      margin-bottom: 1rem;
+    }
+
+    .ew-savings-headline {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--green-900);
+      margin-bottom: 0.25rem;
+    }
+
+    .ew-savings-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .ew-col3-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--green-900);
+      margin: 1rem 0 0.55rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ew-fert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .ew-fert-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.7rem;
+    }
+
+    .ew-fert-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.15rem;
+    }
+
+    .ew-fert-qty {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--green-900);
+    }
+
+    .ew-fert-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .ew-produce-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .ew-produce-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+    }
+
+    .ew-produce-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .ew-produce-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .ew-produce-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .ew-actions-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .ew-admin-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.8rem;
+      align-items: end;
+    }
+
+    .ew-admin-filter-btns {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 520px) {
+      .ew-mode-switch,
+      .ew-soil-subgrid,
+      .ew-param-grid,
+      .ew-fert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="ew-navbar" class="ew-navbar">
+    <div class="ew-navbar-inner">
+      <a class="ew-brand" href="/">
+        <span class="ew-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span>EcoWings<span class="ew-brand-sub">Sustainable Indian Agriculture</span></span>
+      </a>
+      <div class="ew-nav-menu" id="ew-nav-menu">
+        <nav class="ew-nav-links" aria-label="Primary Navigation">
+          <a class="ew-nav-link" href="/">Home</a>
+          <a class="ew-nav-link" href="/forum">Community Forum</a>
+          <a class="ew-nav-link" href="/booking">Book Service</a>
+          <a class="ew-nav-link active" href="/soil-dashboard">Soil Dashboard</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="soil-dashboard-main">
+    <section class="ew-page-hero">
+      <div class="ew-container">
+        <h1>3-Column Soil Health Dashboard &amp; Precision Nutrient Planner</h1>
+        <p>
+          Compare live sensor or manual soil parameters against Indian Council of Agricultural Research (ICAR)
+          Soil Health Card safe limits, compute exact area-scaled Urea/DAP/MOP doses to curb fertilizer overuse,
+          and persist soil records to the isolated Soil Analytics database.
+        </p>
+      </div>
+    </section>
+
+    <div class="ew-ribbon-band">
+      <div class="ew-container">
+        <div class="ew-ribbon ew-ribbon--green" style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+          <div>
+            <strong>ICAR SHC + Agronomic Prototype Engine:</strong> Supports 6 Indian ICAR soil types, 10 crops,
+            remote sensor telemetry with simulated fallback, and dedicated Admin Soil Analytics (<code>soil_analytics.db</code>).
+          </div>
+          <span class="ew-badge ew-badge-optimal" id="ribbon-mode-badge">Sensor Mode Ready</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ew-container ew-section">
+      <div class="ew-tabs" role="tablist" aria-label="Soil Dashboard Views">
+        <button
+          type="button"
+          id="tab-btn-dashboard"
+          class="ew-tab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-panel-dashboard"
+        >
+          Soil Health Dashboard
+        </button>
+        <button
+          type="button"
+          id="tab-btn-admin-analytics"
+          class="ew-tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-panel-admin-analytics"
+        >
+          Admin Soil Analytics
+        </button>
+      </div>
+
+      <!-- Tab Panel 1: 3-Column Soil Health Dashboard -->
+      <section id="tab-panel-dashboard" role="tabpanel" aria-labelledby="tab-btn-dashboard">
+        <div class="ew-grid-3 ew-soil-grid">
+          <!-- Column 1: Sensor & Manual Input -->
+          <section class="ew-card" id="soil-col-input">
+            <div class="ew-card-header">
+              <h2 class="ew-card-title">1. Sensor &amp; Manual Soil Input</h2>
+              <span class="ew-badge ew-badge-optimal" id="sensor-source-badge">Simulated</span>
+            </div>
+            <div class="ew-card-body">
+              <div class="ew-mode-switch" aria-label="Input Mode Switch">
+                <button type="button" id="btn-mode-sensor" class="ew-mode-btn active" aria-pressed="true">
+                  Sensor Input
+                </button>
+                <button type="button" id="btn-mode-manual" class="ew-mode-btn" aria-pressed="false">
+                  Manual Parameter Entry
+                </button>
+              </div>
+
+              <div id="sensor-controls" class="ew-sensor-bar">
+                <div class="ew-sensor-bar-top">
+                  <span style="font-size:0.84rem;font-weight:700;color:var(--green-900);">
+                    Remote DB / Simulated Fallback
+                  </span>
+                  <button type="button" id="btn-read-sensor" class="ew-btn ew-btn-secondary ew-btn-sm">
+                    Read / Simulate Sensor
+                  </button>
+                </div>
+                <p id="sensor-status-note" class="ew-sensor-note">
+                  Loading simulated Indian soil sensor telemetry...
+                </p>
+              </div>
+
+              <div id="soil-form-error" class="ew-alert ew-alert-error" role="alert" hidden></div>
+
+              <form id="soil-input-form" novalidate>
+                <div class="ew-form-group">
+                  <label class="ew-label" for="soil-type">ICAR Soil Type</label>
+                  <select class="ew-select" id="soil-type" name="soilType"></select>
+                  <div class="ew-field-error" id="err-soilType" hidden></div>
+                </div>
+
+                <div class="ew-soil-subgrid" style="margin-bottom:0.85rem;">
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="land-area">Land Area</label>
+                    <input
+                      class="ew-input"
+                      id="land-area"
+                      name="area"
+                      type="number"
+                      step="0.1"
+                      min="0.1"
+                      value="2"
+                      required
+                    >
+                    <div class="ew-field-error" id="err-area" hidden></div>
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="area-unit">Area Unit</label>
+                    <select class="ew-select" id="area-unit" name="areaUnit">
+                      <option value="acre">Acres</option>
+                      <option value="hectare">Hectares</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="target-crop">Target Crop</label>
+                  <select class="ew-select" id="target-crop" name="targetCrop"></select>
+                  <div class="ew-field-error" id="err-targetCrop" hidden></div>
+                </div>
+
+                <div class="ew-soil-section-label">8 Measured Soil &amp; Microclimate Parameters</div>
+                <div class="ew-param-grid">
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="param-nitrogen">
+                      Nitrogen (N) <span class="ew-param-unit">(kg/ha)</span>
+                    </label>
+                    <input class="ew-input" id="param-nitrogen" name="nitrogen" type="number" step="0.5" min="0" value="255" required>
+                    <div class="ew-field-error" id="err-nitrogen" hidden></div>
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="param-phosphorus">
+                      Phosphorus (P) <span class="ew-param-unit">(kg/ha)</span>
+                    </label>
+                    <input class="ew-input" id="param-phosphorus" name="phosphorus" type="number" step="0.5" min="0" value="18" required>
+                    <div class="ew-field-error" id="err-phosphorus" hidden></div>
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="param-potassium">
+                      Potassium (K) <span class="ew-param-unit">(kg/ha)</span>
+                    </label>
+                    <input class="ew-input" id="param-potassium" name="potassium" type="number" step="0.5" min="0" value="195" required>
+                    <div class="ew-field-error" id="err-potassium" hidden></div>
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="param-ph">
+                      Soil pH <span class="ew-param-unit">(0–14)</span>
+                    </label>
+                    <input class="ew-input" id="param-ph" name="ph" type="number" step="0.1" min="0" max="14" value="7.1" required>
+                    <div class="ew-field-error" id="err-ph" hidden></div>
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="param-ec">
+                      EC <span class="ew-param-unit">(dS/m)</span>
+                    </label>
+                    <input class="ew-input" id="param-ec" name="ec" type="number" step="0.05" min="0" value="0.48" required>
+                    <div class="ew-field-error" id="err-ec" hidden></div>
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="param-moisture">
+                      Moisture <span class="ew-param-unit">(%)</span>
+                    </label>
+                    <input class="ew-input" id="param-moisture" name="moisture" type="number" step="0.5" min="0" max="100" value="46" required>
+                    <div class="ew-field-error" id="err-moisture" hidden></div>
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="param-humidity">
+                      Humidity <span class="ew-param-unit">(%)</span>
+                    </label>
+                    <input class="ew-input" id="param-humidity" name="humidity" type="number" step="0.5" min="0" max="100" value="58" required>
+                    <div class="ew-field-error" id="err-humidity" hidden></div>
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="param-temperature">
+                      Temp <span class="ew-param-unit">(&deg;C)</span>
+                    </label>
+                    <input class="ew-input" id="param-temperature" name="temperature" type="number" step="0.5" min="-10" max="65" value="25.5" required>
+                    <div class="ew-field-error" id="err-temperature" hidden></div>
+                  </div>
+                </div>
+
+                <div class="ew-soil-section-label">Optional Record Details (EN / HI UTF-8)</div>
+                <div class="ew-soil-subgrid">
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="farmer-name">Farmer Name</label>
+                    <input class="ew-input" id="farmer-name" name="farmerName" type="text" maxlength="150" placeholder="e.g. रमेश कुमार">
+                  </div>
+                  <div class="ew-form-group">
+                    <label class="ew-label" for="farm-location">Village / District</label>
+                    <input class="ew-input" id="farm-location" name="location" type="text" maxlength="200" placeholder="e.g. Barabanki, UP">
+                  </div>
+                </div>
+
+                <div class="ew-soil-actions">
+                  <button type="submit" id="btn-analyze-soil" class="ew-btn ew-btn-primary">
+                    Analyze Soil &amp; Calculate
+                  </button>
+                  <button type="button" id="btn-save-record" class="ew-btn ew-btn-outline">
+                    Save Record to Soil Analytics DB
+                  </button>
+                </div>
+
+                <div id="soil-save-feedback" class="ew-alert" role="status" style="margin-top:0.85rem;margin-bottom:0;" hidden></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Column 2: Indian Agricultural Safe Limits -->
+          <section class="ew-card" id="soil-col-limits">
+            <div class="ew-card-header">
+              <h2 class="ew-card-title">2. Safe Limits (ICAR SHC &amp; Thresholds)</h2>
+              <span class="ew-badge ew-badge-optimal" id="col2-summary-badge">8 Parameters</span>
+            </div>
+            <div class="ew-card-body">
+              <div class="ew-ribbon ew-ribbon--green" style="padding:0.7rem 0.9rem;margin-bottom:0.85rem;">
+                <div class="ew-limit-legend" style="margin-bottom:0;">
+                  <span class="ew-source-tag ew-source-icar">ICAR SHC Statutory</span>
+                  <span>N, P, K, pH, EC</span>
+                  <span class="ew-source-tag ew-source-proto">Agronomic Prototype Threshold</span>
+                  <span>Moisture, Humidity, Temp</span>
+                </div>
+              </div>
+              <div id="safe-limits-list" class="ew-limit-list"></div>
+            </div>
+          </section>
+
+          <!-- Column 3: Recommended Actions, Suitable Produce & Exact Fertilizers -->
+          <section class="ew-card" id="soil-col-recommendations">
+            <div class="ew-card-header">
+              <h2 class="ew-card-title">3. Recommended Actions, Produce &amp; Fertilizer</h2>
+              <span class="ew-badge ew-badge-optimal" id="col3-crop-badge">Wheat</span>
+            </div>
+            <div class="ew-card-body">
+              <div id="chemical-savings-box" class="ew-ribbon ew-ribbon--emerald ew-savings-banner"></div>
+
+              <h3 class="ew-col3-heading" style="margin-top:0;">Exact Fertilizer &amp; Amendment Amounts</h3>
+              <div id="fertilizer-plan" class="ew-fert-grid"></div>
+
+              <h3 class="ew-col3-heading">Suitable Produce (Ranked)</h3>
+              <div id="suitable-produce-list" class="ew-produce-list"></div>
+
+              <h3 class="ew-col3-heading">Recommended Actions</h3>
+              <ul id="recommended-actions-list" class="ew-actions-list"></ul>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Tab Panel 2: Admin Soil Analytics -->
+      <section id="tab-panel-admin-analytics" role="tabpanel" aria-labelledby="tab-btn-admin-analytics" hidden>
+        <div id="admin-soil-restricted" class="ew-card">
+          <div class="ew-card-header">
+            <h2 class="ew-card-title">Restricted: Admin/CRM Access Required</h2>
+            <span class="ew-badge ew-role-admin">Protected Analytics</span>
+          </div>
+          <div class="ew-card-body">
+            <div class="ew-ribbon ew-ribbon--amber" style="margin-bottom:1.1rem;">
+              Admin/CRM access required. Stored soil analytics records contain farmer names, village locations, and plot
+              nutrient baselines. Sign in with an EcoWings Admin / CRM account (e.g. <code>admin.crm@ecowings.in</code>)
+              to view aggregated analytics and saved records.
+            </div>
+            <button type="button" id="btn-admin-open-auth" class="ew-btn ew-btn-primary">
+              Switch Account / Sign In as Admin
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-soil-authorized" hidden>
+          <div id="admin-soil-kpis" class="ew-grid-auto" style="margin-bottom:1.25rem;"></div>
+
+          <div class="ew-card" style="margin-bottom:1.25rem;">
+            <div class="ew-card-header">
+              <h2 class="ew-card-title">Filter Soil Analytics Records</h2>
+              <span class="ew-badge ew-role-admin" id="admin-soil-top-crops-badge">Top Crops</span>
+            </div>
+            <div class="ew-card-body">
+              <div class="ew-admin-filters">
+                <div class="ew-form-group" style="margin-bottom:0;">
+                  <label class="ew-label" for="admin-filter-crop">Target Crop</label>
+                  <select class="ew-select" id="admin-filter-crop">
+                    <option value="">All Crops</option>
+                  </select>
+                </div>
+                <div class="ew-form-group" style="margin-bottom:0;">
+                  <label class="ew-label" for="admin-filter-soil">Soil Type</label>
+                  <select class="ew-select" id="admin-filter-soil">
+                    <option value="">All Soil Types</option>
+                  </select>
+                </div>
+                <div class="ew-form-group" style="margin-bottom:0;">
+                  <label class="ew-label" for="admin-filter-mode">Input Mode</label>
+                  <select class="ew-select" id="admin-filter-mode">
+                    <option value="">All Modes</option>
+                    <option value="sensor">Sensor</option>
+                    <option value="manual">Manual</option>
+                  </select>
+                </div>
+                <div class="ew-form-group" style="margin-bottom:0;">
+                  <label class="ew-label" for="admin-filter-search">Search Records</label>
+                  <input class="ew-input" id="admin-filter-search" type="search" placeholder="Search EW-SH ID, farmer, location...">
+                </div>
+                <div class="ew-admin-filter-btns">
+                  <button type="button" id="btn-admin-refresh-soil" class="ew-btn ew-btn-primary ew-btn-sm">
+                    Refresh / Apply
+                  </button>
+                  <button type="button" id="btn-admin-reset-soil" class="ew-btn ew-btn-outline ew-btn-sm">
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-soil-error" class="ew-alert ew-alert-error" role="alert" hidden></div>
+          <div id="admin-soil-empty" class="ew-alert ew-alert-info" hidden>
+            No saved soil health records match the selected filters.
+          </div>
+
+          <div class="ew-card">
+            <div class="ew-card-header">
+              <h2 class="ew-card-title">Soil Analytics Database (<code>soil_analytics.db</code>)</h2>
+              <span style="font-size:0.86rem;color:var(--text-muted);" id="admin-soil-count">0 records</span>
+            </div>
+            <div class="ew-table-wrap">
+              <table class="ew-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Record ID &amp; Date</th>
+                    <th scope="col">Farmer &amp; Location</th>
+                    <th scope="col">Soil, Area &amp; Mode</th>
+                    <th scope="col">Target Crop</th>
+                    <th scope="col">Measured NPK / pH / EC</th>
+                    <th scope="col">Chemical Saved</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-soil-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="ew-footer">
+    <div class="ew-container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div><strong>EcoWings</strong> &mdash; Precision Soil Health, Drone Spraying &amp; Farmer Community Platform</div>
+      <div>ICAR Soil Health Card Aligned &middot; Isolated Soil Analytics Database</div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/soil-dashboard.js"></script>
+</body>
+</html>

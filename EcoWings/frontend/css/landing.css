@@ -1,0 +1,423 @@
+/* EcoWings Landing Page Stylesheet (M2)
+ * Consumes :root design tokens from /css/styles.css without redefining :root.
+ * All landing-specific selectors are prefixed with .ew-landing-.
+ */
+
+/* Hero Section with Layered Semi-Transparent Colour Ribbons */
+.ew-landing-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--bg-primary) 0%, var(--bg-surface) 62%, var(--bg-subtle) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 3.25rem 0 2.75rem;
+}
+
+.ew-landing-ribbon-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ew-landing-ribbon-stripe {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.ew-landing-ribbon-stripe--green {
+  width: 72%;
+  height: 74px;
+  top: -10px;
+  right: -12%;
+  background: linear-gradient(90deg, rgba(27, 122, 67, 0.08) 0%, var(--ribbon-green) 60%, rgba(27, 122, 67, 0.16) 100%);
+  border: 1px solid rgba(27, 122, 67, 0.14);
+  transform: rotate(-11deg);
+}
+
+.ew-landing-ribbon-stripe--emerald {
+  width: 64%;
+  height: 58px;
+  top: 78px;
+  right: -8%;
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.08) 0%, var(--ribbon-emerald) 55%, rgba(34, 197, 94, 0.18) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  transform: rotate(-11deg);
+}
+
+.ew-landing-ribbon-stripe--amber {
+  width: 52%;
+  height: 44px;
+  bottom: 24px;
+  left: -10%;
+  background: linear-gradient(90deg, var(--ribbon-amber) 0%, rgba(234, 179, 8, 0.14) 70%, rgba(234, 179, 8, 0.04) 100%);
+  border: 1px solid rgba(202, 138, 4, 0.15);
+  transform: rotate(-8deg);
+}
+
+.ew-landing-ribbon-stripe--teal {
+  width: 48%;
+  height: 50px;
+  bottom: -14px;
+  right: 8%;
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.05) 0%, var(--ribbon-teal) 55%, rgba(20, 184, 166, 0.16) 100%);
+  border: 1px solid rgba(13, 148, 136, 0.15);
+  transform: rotate(-11deg);
+}
+
+.ew-landing-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.ew-landing-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.ew-landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--green-900);
+  margin-bottom: 1rem;
+  padding: 0.45rem 0.95rem;
+}
+
+.ew-landing-hero-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--green-900);
+}
+
+.ew-landing-hero-subtitle {
+  margin: 0 0 1.4rem;
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 64ch;
+}
+
+.ew-landing-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.ew-landing-hero-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.ew-landing-pillar-mini-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ew-landing-pillar-mini-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.ew-landing-pillar-mini-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--green-700);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 0.1rem;
+}
+
+.ew-landing-role-status {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(27, 122, 67, 0.08), rgba(34, 197, 94, 0.12));
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ew-landing-role-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ew-landing-role-status-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* Capability Ribbon Strip */
+.ew-landing-strip-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--green-900);
+}
+
+.ew-landing-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ew-landing-strip-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--green-700);
+  flex-shrink: 0;
+}
+
+/* Section Rhythm & Headers */
+.ew-landing-band-surface {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ew-landing-section-header {
+  max-width: 780px;
+  margin-bottom: 1.75rem;
+}
+
+.ew-landing-section-kicker {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--green-900);
+  background: rgba(27, 122, 67, 0.10);
+  border: 1px solid rgba(27, 122, 67, 0.20);
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.ew-landing-section-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  line-height: 1.25;
+  color: var(--green-900);
+}
+
+.ew-landing-section-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Cards, Stakeholder & Problem/Service Grids */
+.ew-landing-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.ew-landing-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.ew-landing-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.75rem;
+}
+
+.ew-landing-card-actions {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ew-landing-ribbon-box {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ew-landing-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ew-landing-metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.ew-landing-problem-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid var(--green-700);
+}
+
+.ew-landing-problem-card--amber {
+  border-top-color: #CA8A04;
+}
+
+.ew-landing-problem-card--teal {
+  border-top-color: #0D9488;
+}
+
+.ew-landing-problem-ribbon {
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.9rem;
+}
+
+/* Closing Movement Banner */
+.ew-landing-closing-band {
+  margin-top: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  padding: 1.75rem;
+  background: linear-gradient(
+    125deg,
+    rgba(27, 122, 67, 0.12) 0%,
+    rgba(34, 197, 94, 0.14) 48%,
+    rgba(234, 179, 8, 0.11) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.ew-landing-closing-copy {
+  max-width: 620px;
+}
+
+.ew-landing-closing-copy h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.3rem;
+  color: var(--green-900);
+}
+
+.ew-landing-closing-copy p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Footer Layout */
+.ew-landing-footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ew-landing-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .ew-landing-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .ew-landing-metric-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .ew-landing-hero {
+    padding: 2.25rem 0 2rem;
+  }
+
+  .ew-landing-ribbon-stripe--green,
+  .ew-landing-ribbon-stripe--emerald {
+    width: 96%;
+  }
+
+  .ew-landing-closing-band {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ew-landing-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ew-landing-cta-group .ew-btn {
+    width: 100%;
+  }
+
+  .ew-landing-closing-band .ew-landing-cta-group {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ew-landing-card,
+  .ew-btn,
+  .ew-nav-link {
+    transition: none;
+  }
+
+  .ew-landing-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Booking &amp; Admin CRM Queue — EcoWings</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231B7A43'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .ew-booking-section-title {
+      margin: 1.5rem 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--green-900);
+    }
+    .ew-booking-section-title:first-of-type {
+      margin-top: 0;
+    }
+    .ew-confirm-id-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .ew-confirm-id {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--green-900);
+    }
+    .ew-summary-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1.25rem;
+      margin: 0 0 1.25rem;
+    }
+    .ew-summary-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+    }
+    .ew-summary-item dt {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .ew-summary-item dd {
+      margin: 0;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    .ew-crm-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      align-items: end;
+    }
+    .ew-crm-filter-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .ew-crm-cell-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+    .ew-crm-cell-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .ew-crm-row-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 220px;
+    }
+    .ew-crm-notes-input {
+      min-height: 64px;
+      font-size: 0.88rem;
+    }
+    .ew-required-mark {
+      color: #B91C1C;
+    }
+    @media (max-width: 768px) {
+      .ew-summary-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="ew-navbar" class="ew-navbar">
+    <div class="ew-navbar-inner">
+      <a class="ew-brand" href="/">
+        <span class="ew-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span>EcoWings<span class="ew-brand-sub">Sustainable Indian Agriculture</span></span>
+      </a>
+      <div class="ew-nav-menu" id="ew-nav-menu">
+        <nav class="ew-nav-links" aria-label="Primary Navigation">
+          <a class="ew-nav-link" href="/">Home</a>
+          <a class="ew-nav-link" href="/forum">Community Forum</a>
+          <a class="ew-nav-link active" href="/booking">Book Service</a>
+          <a class="ew-nav-link" href="/soil-dashboard">Soil Dashboard</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="booking-main">
+    <section class="ew-page-hero">
+      <div class="ew-container">
+        <h1>EcoWings Service Booking &amp; CRM Follow-Up</h1>
+        <p>
+          Schedule ICAR-aligned soil testing, precision drone spraying, or machinery spraying for your farm plots,
+          and manage confirmation follow-ups through the role-restricted EcoWings Admin/CRM queue.
+        </p>
+      </div>
+    </section>
+
+    <div class="ew-ribbon-band">
+      <div class="ew-container">
+        <div class="ew-ribbon ew-ribbon--green">
+          <strong>Clean Database Separation:</strong> All service bookings are stored exclusively in the dedicated
+          EcoWings Bookings database (<code>bookings.db</code> / <code>bookings.json</code>) and are accessible only to authorized Admin/CRM staff.
+        </div>
+      </div>
+    </div>
+
+    <div class="ew-container ew-section">
+      <div class="ew-tabs" role="tablist" aria-label="Booking Workspace Tabs">
+        <button
+          type="button"
+          class="ew-tab-btn active"
+          id="tab-btn-book"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-panel-book"
+          data-tab="book"
+        >
+          Book a Service
+        </button>
+        <button
+          type="button"
+          class="ew-tab-btn"
+          id="tab-btn-crm"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-panel-crm"
+          data-tab="crm"
+        >
+          Admin / CRM Follow-Up Queue
+        </button>
+      </div>
+
+      <!-- Tab 1: Farmer Service Booking -->
+      <section id="tab-panel-book" role="tabpanel" aria-labelledby="tab-btn-book">
+        <div id="booking-confirmation" class="ew-card" hidden>
+          <div class="ew-card-header">
+            <h2 class="ew-card-title">Service Booking Confirmed</h2>
+            <span class="ew-badge ew-status-pending" id="confirm-booking-status">Pending</span>
+          </div>
+          <div class="ew-card-body">
+            <div class="ew-ribbon ew-ribbon--emerald ew-confirm-id-box">
+              <div>
+                <div style="font-size:0.84rem;color:var(--text-secondary);">Booking Reference ID</div>
+                <div class="ew-confirm-id" id="confirm-booking-id"></div>
+              </div>
+              <div style="font-size:0.9rem;color:var(--text-primary);">
+                Our EcoWings CRM coordinator will call your mobile number to confirm field slot timing.
+              </div>
+            </div>
+
+            <dl class="ew-summary-list" id="confirm-booking-summary"></dl>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <button type="button" id="btn-book-another" class="ew-btn ew-btn-primary">
+                Book Another Service
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="booking-form-card" class="ew-card">
+          <div class="ew-card-header">
+            <h2 class="ew-card-title">Farmer &amp; Plot Service Booking Form</h2>
+            <span class="ew-badge ew-badge-optimal">Direct CRM Dispatch</span>
+          </div>
+          <div class="ew-card-body">
+            <div id="booking-form-error" class="ew-alert ew-alert-error" role="alert" hidden></div>
+
+            <form id="booking-form" novalidate>
+              <h3 class="ew-booking-section-title">1. Personal &amp; Contact Details</h3>
+              <div class="ew-grid-2">
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-full-name">
+                    Full Name <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-full-name"
+                    name="fullName"
+                    type="text"
+                    maxlength="150"
+                    placeholder="e.g. Harpreet Singh or रमेश कुमार"
+                    required
+                  >
+                  <div class="ew-field-error" id="err-fullName" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-phone">
+                    Mobile Number (10 digits) <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-phone"
+                    name="phone"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="10-digit Indian mobile (e.g. 9876543210)"
+                    required
+                  >
+                  <div class="ew-field-error" id="err-phone" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-email">Email Address (optional)</label>
+                  <input
+                    class="ew-input"
+                    id="booking-email"
+                    name="email"
+                    type="email"
+                    maxlength="254"
+                    placeholder="farmer@example.com (optional)"
+                  >
+                  <div class="ew-field-error" id="err-email" hidden></div>
+                </div>
+              </div>
+
+              <h3 class="ew-booking-section-title">2. Land Location Details</h3>
+              <div class="ew-grid-2">
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-state">
+                    State / Union Territory <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select class="ew-select" id="booking-state" name="state" required>
+                    <option value="">Select State / Union Territory</option>
+                  </select>
+                  <div class="ew-field-error" id="err-state" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-district">
+                    District <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-district"
+                    name="district"
+                    type="text"
+                    maxlength="120"
+                    placeholder="e.g. Ludhiana"
+                    required
+                  >
+                  <div class="ew-field-error" id="err-district" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-village">
+                    Village / Town <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-village"
+                    name="village"
+                    type="text"
+                    maxlength="120"
+                    placeholder="e.g. Jagraon"
+                    required
+                  >
+                  <div class="ew-field-error" id="err-village" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-pincode">
+                    PIN Code <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-pincode"
+                    name="pincode"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="6"
+                    placeholder="6-digit PIN (e.g. 142026)"
+                    required
+                  >
+                  <div class="ew-field-error" id="err-pincode" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-coordinates">
+                    GPS Coordinates / Khasra No. (optional)
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-coordinates"
+                    name="coordinates"
+                    type="text"
+                    maxlength="120"
+                    placeholder="e.g. 30.7850, 75.4730 or Khasra No."
+                  >
+                  <div class="ew-field-error" id="err-coordinates" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-land-area">
+                    Land Area (Acres) <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-land-area"
+                    name="landAreaAcres"
+                    type="number"
+                    step="0.1"
+                    min="0.1"
+                    placeholder="e.g. 4.5"
+                    required
+                  >
+                  <div class="ew-field-error" id="err-landAreaAcres" hidden></div>
+                </div>
+              </div>
+
+              <h3 class="ew-booking-section-title">3. Service &amp; Crop Schedule</h3>
+              <div class="ew-grid-2">
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-service-type">
+                    EcoWings Service Type <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select class="ew-select" id="booking-service-type" name="serviceType" required>
+                    <option value="">Select Service Type</option>
+                  </select>
+                  <div class="ew-field-error" id="err-serviceType" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-preferred-date">
+                    Preferred Service Date <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-preferred-date"
+                    name="preferredDate"
+                    type="date"
+                    required
+                  >
+                  <div class="ew-field-error" id="err-preferredDate" hidden></div>
+                </div>
+
+                <div class="ew-form-group">
+                  <label class="ew-label" for="booking-target-crop">
+                    Target Crop <span class="ew-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="ew-input"
+                    id="booking-target-crop"
+                    name="targetCrop"
+                    type="text"
+                    maxlength="100"
+                    list="booking-crop-suggestions"
+                    placeholder="e.g. Wheat, Rice, Cotton"
+                    required
+                  >
+                  <datalist id="booking-crop-suggestions">
+                    <option value="Wheat"></option>
+                    <option value="Rice"></option>
+                    <option value="Maize"></option>
+                    <option value="Cotton"></option>
+                    <option value="Sugarcane"></option>
+                    <option value="Groundnut"></option>
+                    <option value="Soybean"></option>
+                    <option value="Mustard"></option>
+                    <option value="Potato"></option>
+                    <option value="Pulses"></option>
+                  </datalist>
+                  <div class="ew-field-error" id="err-targetCrop" hidden></div>
+                </div>
+              </div>
+
+              <h3 class="ew-booking-section-title">4. Additional Field Notes</h3>
+              <div class="ew-form-group">
+                <label class="ew-label" for="booking-notes">Field &amp; Access Notes (optional)</label>
+                <textarea
+                  class="ew-textarea"
+                  id="booking-notes"
+                  name="notes"
+                  maxlength="1000"
+                  placeholder="Share crop stage, pest concerns, water availability, or tractor/drone access notes (English or Hindi)"
+                ></textarea>
+                <div class="ew-field-error" id="err-notes" hidden></div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <button type="submit" id="booking-submit-btn" class="ew-btn ew-btn-primary">
+                  Submit Service Booking
+                </button>
+                <span style="font-size:0.86rem;color:var(--text-muted);">
+                  Fields marked with <span class="ew-required-mark">*</span> are required.
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Admin / CRM Follow-Up Queue -->
+      <section id="tab-panel-crm" role="tabpanel" aria-labelledby="tab-btn-crm" hidden>
+        <div id="crm-restricted-panel" class="ew-card">
+          <div class="ew-card-header">
+            <h2 class="ew-card-title">Restricted: Admin/CRM Access Required</h2>
+            <span class="ew-badge ew-role-admin">Protected Queue</span>
+          </div>
+          <div class="ew-card-body">
+            <div class="ew-ribbon ew-ribbon--amber" style="margin-bottom:1.1rem;">
+              Customer booking records contain farmer mobile numbers, village addresses, and plot coordinates.
+              Only authenticated EcoWings Admin / CRM staff (e.g. <code>admin.crm@ecowings.in</code>) can view or update follow-up statuses.
+            </div>
+            <button type="button" id="crm-open-auth-btn" class="ew-btn ew-btn-primary">
+              Switch Account / Sign In as Admin
+            </button>
+          </div>
+        </div>
+
+        <div id="crm-authorized-panel" hidden>
+          <div id="crm-status-cards" class="ew-grid-auto" style="margin-bottom:1.25rem;"></div>
+
+          <div class="ew-card" style="margin-bottom:1.25rem;">
+            <div class="ew-card-header">
+              <h2 class="ew-card-title">Filter Follow-Up Queue</h2>
+              <span class="ew-badge ew-role-admin" id="crm-filter-summary">All Bookings</span>
+            </div>
+            <div class="ew-card-body">
+              <div class="ew-crm-filters">
+                <div class="ew-form-group" style="margin-bottom:0;">
+                  <label class="ew-label" for="crm-filter-status">Status</label>
+                  <select class="ew-select" id="crm-filter-status">
+                    <option value="">All Statuses</option>
+                  </select>
+                </div>
+
+                <div class="ew-form-group" style="margin-bottom:0;">
+                  <label class="ew-label" for="crm-filter-service">Service Type</label>
+                  <select class="ew-select" id="crm-filter-service">
+                    <option value="">All Services</option>
+                  </select>
+                </div>
+
+                <div class="ew-form-group" style="margin-bottom:0;">
+                  <label class="ew-label" for="crm-filter-state">State / UT</label>
+                  <select class="ew-select" id="crm-filter-state">
+                    <option value="">All States / UTs</option>
+                  </select>
+                </div>
+
+                <div class="ew-form-group" style="margin-bottom:0;">
+                  <label class="ew-label" for="crm-filter-search">Search Queue</label>
+                  <input
+                    class="ew-input"
+                    id="crm-filter-search"
+                    type="search"
+                    placeholder="Search ID, farmer, phone, village, crop..."
+                  >
+                </div>
+
+                <div class="ew-crm-filter-actions">
+                  <button type="button" id="crm-apply-filters-btn" class="ew-btn ew-btn-primary ew-btn-sm">
+                    Refresh / Apply
+                  </button>
+                  <button type="button" id="crm-reset-filters-btn" class="ew-btn ew-btn-outline ew-btn-sm">
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="crm-feedback" class="ew-alert" role="status" hidden></div>
+          <div id="crm-loading" class="ew-alert ew-alert-info" hidden>Loading booking queue...</div>
+          <div id="crm-empty-state" class="ew-alert ew-alert-info" hidden>
+            No service bookings match the active filters.
+          </div>
+
+          <div class="ew-card">
+            <div class="ew-card-header">
+              <h2 class="ew-card-title">Admin / CRM Bookings Database</h2>
+              <span style="font-size:0.86rem;color:var(--text-muted);" id="crm-record-count">0 records</span>
+            </div>
+            <div class="ew-table-wrap" id="crm-table-wrap">
+              <table class="ew-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Booking ID &amp; Date</th>
+                    <th scope="col">Farmer &amp; Contact</th>
+                    <th scope="col">Land Location</th>
+                    <th scope="col">Service &amp; Crop</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">CRM Follow-Up &amp; Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="ew-footer">
+    <div class="ew-container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div><strong>EcoWings</strong> — Precision Soil Health, Drone Spraying &amp; Farmer Community Platform</div>
+      <div>Isolated Bookings Database · Role-Based Access Enabled</div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/booking.js"></script>
+</body>
+</html>

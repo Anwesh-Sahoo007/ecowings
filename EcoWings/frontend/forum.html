@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Forum — EcoWings</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231B7A43'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .ew-forum-hero-stats {
+      margin-top: 1.25rem;
+    }
+
+    .ew-forum-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .ew-channel-sidebar {
+      position: sticky;
+      top: 84px;
+      padding: 1.15rem;
+      min-width: 0;
+    }
+
+    .ew-channel-sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .ew-channel-sidebar-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--green-900);
+    }
+
+    .ew-channel-scroll {
+      max-height: 58vh;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .ew-channel-group-label {
+      margin: 0.65rem 0 0.25rem;
+      padding: 0 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ew-channel-group-label:first-child {
+      margin-top: 0.15rem;
+    }
+
+    .ew-channel-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ew-channel-btn:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+    }
+
+    .ew-channel-btn.active {
+      background: var(--ribbon-green);
+      border-color: var(--green-700);
+      color: var(--green-900);
+      font-weight: 700;
+    }
+
+    .ew-channel-btn:focus-visible {
+      outline: 3px solid var(--green-500);
+      outline-offset: 1px;
+    }
+
+    .ew-channel-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ew-channel-count {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .ew-channel-btn.active .ew-channel-count {
+      background: var(--green-700);
+      color: #FFFFFF;
+    }
+
+    .ew-forum-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      min-width: 0;
+    }
+
+    .ew-filter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(140px, 1fr)) auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .ew-filter-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .ew-feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.25rem 0;
+    }
+
+    .ew-feed-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--green-900);
+    }
+
+    .ew-feed-status {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ew-posts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .ew-thread-card {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ew-thread-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ew-thread-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .ew-thread-author-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .ew-thread-title {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.38;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .ew-thread-body,
+    .ew-reply-body {
+      margin: 0;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.65;
+    }
+
+    .ew-channel-pill {
+      background: var(--bg-subtle);
+      color: var(--green-900);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ew-crop-badge {
+      background: var(--ribbon-emerald);
+      color: var(--green-900);
+    }
+
+    .ew-lang-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .ew-lang-en {
+      background: #EDF5F0;
+      color: #14532D;
+    }
+
+    .ew-lang-hi {
+      background: #FEF9C3;
+      color: #854D0E;
+    }
+
+    .ew-lang-bilingual {
+      background: #CCFBF1;
+      color: #0F766E;
+    }
+
+    .ew-role-stakeholder {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .ew-replies-section {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .ew-replies-heading {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-900);
+    }
+
+    .ew-replies-list {
+      border-left: 3px solid var(--border-strong);
+      padding-left: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ew-reply-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .ew-reply-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .ew-reply-form {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ew-reply-form-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ew-reply-guest-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .ew-reply-textarea {
+      min-height: 76px;
+    }
+
+    .ew-auth-identity-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--ribbon-green);
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      color: var(--green-900);
+    }
+
+    .ew-empty-state {
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .ew-footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .ew-forum-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ew-channel-sidebar {
+        position: static;
+      }
+
+      .ew-channel-scroll {
+        max-height: 260px;
+      }
+
+      .ew-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ew-reply-guest-fields {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="ew-navbar" class="ew-navbar">
+    <div class="ew-navbar-inner">
+      <a class="ew-brand" href="/">
+        <span class="ew-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span>EcoWings<span class="ew-brand-sub">Sustainable Indian Agriculture</span></span>
+      </a>
+      <div class="ew-nav-menu" id="ew-nav-menu">
+        <nav class="ew-nav-links" aria-label="Primary Navigation">
+          <a class="ew-nav-link" href="/">Home</a>
+          <a class="ew-nav-link active" href="/forum">Community Forum</a>
+          <a class="ew-nav-link" href="/booking">Book Service</a>
+          <a class="ew-nav-link" href="/soil-dashboard">Soil Dashboard</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="ew-page-hero">
+    <div class="ew-container">
+      <div class="ew-ribbon ew-ribbon--green" style="margin-bottom: 1rem;">
+        <strong>Bilingual Agricultural Knowledge Exchange (English &amp; हिंदी)</strong> — Ask crop, soil health, and precision drone/machinery spraying questions across Pan-India or your State/UT channel.
+      </div>
+      <h1>Pan-India &amp; State-Wise Bilingual Community Forum</h1>
+      <p>
+        Connect with fellow Indian farmers, ICAR/agricultural experts, mentors, EcoWings CRM admins, and agri-stakeholders.
+        Post questions and reply seamlessly in <strong>English</strong>, <strong>Hindi (हिंदी / Devanagari)</strong>, or <strong>Bilingual</strong> threads.
+      </p>
+      <div class="ew-grid-3 ew-forum-hero-stats">
+        <div class="ew-stat-card">
+          <div class="ew-stat-label">Forum Channels</div>
+          <div class="ew-stat-value" id="stat-total-channels">37</div>
+        </div>
+        <div class="ew-stat-card">
+          <div class="ew-stat-label">Active Channel</div>
+          <div class="ew-stat-value" id="stat-active-channel" style="font-size: 1.2rem;">Pan-India</div>
+        </div>
+        <div class="ew-stat-card">
+          <div class="ew-stat-label">Threads Shown</div>
+          <div class="ew-stat-value" id="stat-visible-posts">0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="ew-container ew-section">
+    <div class="ew-forum-layout">
+      <aside class="ew-card ew-channel-sidebar" aria-label="Forum Channels">
+        <div class="ew-channel-sidebar-head">
+          <h2 class="ew-channel-sidebar-title">Channels (37)</h2>
+          <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" id="btn-channel-all" data-channel-id="all">
+            All India &amp; States
+          </button>
+        </div>
+        <div class="ew-form-group" style="margin-bottom: 0;">
+          <label class="ew-label" for="forum-channel-filter" style="font-size: 0.82rem;">Quick Filter State / UT</label>
+          <input
+            class="ew-input"
+            id="forum-channel-filter"
+            type="search"
+            placeholder="Filter states &amp; UTs..."
+            autocomplete="off"
+          >
+        </div>
+        <div class="ew-channel-scroll" id="forum-channel-list" role="navigation" aria-label="Pan-India, States, and Union Territories">
+          <div style="padding: 0.75rem; color: var(--text-muted); font-size: 0.9rem;">Loading channels...</div>
+        </div>
+      </aside>
+
+      <div class="ew-forum-main">
+        <section class="ew-card" aria-label="Search and Filter Discussions">
+          <form id="forum-filter-form" class="ew-card-body ew-filter-grid">
+            <div class="ew-form-group" style="margin-bottom: 0;">
+              <label class="ew-label" for="forum-search-input">Search Posts &amp; Replies (English / हिंदी)</label>
+              <input
+                class="ew-input"
+                id="forum-search-input"
+                name="q"
+                type="search"
+                placeholder="Search crops, topics, authors (e.g., Wheat, यूरिया, ड्रोन)..."
+                autocomplete="off"
+              >
+            </div>
+            <div class="ew-form-group" style="margin-bottom: 0;">
+              <label class="ew-label" for="forum-role-filter">Author Role</label>
+              <select class="ew-select" id="forum-role-filter" name="role">
+                <option value="">All Roles</option>
+                <option value="farmer">Farmer</option>
+                <option value="expert">Agricultural Expert</option>
+                <option value="mentor">Mentor</option>
+                <option value="admin">Admin / CRM</option>
+                <option value="stakeholder">Stakeholder</option>
+              </select>
+            </div>
+            <div class="ew-form-group" style="margin-bottom: 0;">
+              <label class="ew-label" for="forum-lang-filter">Language</label>
+              <select class="ew-select" id="forum-lang-filter" name="language">
+                <option value="">All Languages</option>
+                <option value="en">English (en)</option>
+                <option value="hi">Hindi / हिंदी (hi)</option>
+                <option value="bilingual">Bilingual</option>
+              </select>
+            </div>
+            <div class="ew-filter-actions">
+              <button type="submit" class="ew-btn ew-btn-primary ew-btn-sm">Search</button>
+              <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" id="forum-filter-reset">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="ew-card" id="new-post-card" aria-labelledby="new-post-heading">
+          <div class="ew-card-header">
+            <h2 class="ew-card-title" id="new-post-heading">Ask a Question / Start a Thread</h2>
+            <span class="ew-badge ew-lang-bilingual">English &amp; हिंदी Supported</span>
+          </div>
+
+          <form id="forum-new-post-form" class="ew-card-body" novalidate>
+            <div class="ew-grid-3">
+              <div class="ew-form-group">
+                <label class="ew-label" for="post-channel-select">Channel (Pan-India / State / UT)</label>
+                <select class="ew-select" id="post-channel-select" name="channelId" required></select>
+              </div>
+              <div class="ew-form-group">
+                <label class="ew-label" for="post-language-select">Post Language</label>
+                <select class="ew-select" id="post-language-select" name="language" required>
+                  <option value="en">English</option>
+                  <option value="hi">Hindi (हिंदी)</option>
+                  <option value="bilingual">Bilingual (English + हिंदी)</option>
+                </select>
+              </div>
+              <div class="ew-form-group">
+                <label class="ew-label" for="post-crop-tag">Crop / Topic Tag</label>
+                <input
+                  class="ew-input"
+                  id="post-crop-tag"
+                  name="cropTag"
+                  type="text"
+                  maxlength="80"
+                  list="ew-crop-suggestions"
+                  placeholder="e.g., Wheat, Rice, Cotton, General"
+                >
+                <datalist id="ew-crop-suggestions">
+                  <option value="Wheat"></option>
+                  <option value="Rice"></option>
+                  <option value="Cotton"></option>
+                  <option value="Sugarcane"></option>
+                  <option value="Groundnut"></option>
+                  <option value="Maize"></option>
+                  <option value="Mustard"></option>
+                  <option value="Soybean"></option>
+                  <option value="Pulses"></option>
+                  <option value="Vegetables"></option>
+                  <option value="General"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="ew-form-group">
+              <label class="ew-label" for="post-title">Question / Thread Title *</label>
+              <input
+                class="ew-input"
+                id="post-title"
+                name="title"
+                type="text"
+                maxlength="200"
+                required
+                placeholder="Enter your title in English or हिंदी (e.g., गेहूँ में ड्रोन छिड़काव का सही समय)..."
+              >
+            </div>
+
+            <div class="ew-form-group">
+              <label class="ew-label" for="post-body">Details / Field Context *</label>
+              <textarea
+                class="ew-textarea"
+                id="post-body"
+                name="body"
+                maxlength="5000"
+                required
+                placeholder="Share soil test findings, crop stage, irrigation, or spraying questions in English or हिंदी..."
+              ></textarea>
+            </div>
+
+            <div id="post-author-section" class="ew-form-group">
+              <div id="post-author-signed-in" class="ew-auth-identity-box" hidden>
+                <div>
+                  Posting as <strong id="post-signed-in-name"></strong>
+                  <span class="ew-role-badge" id="post-signed-in-role"></span>
+                </div>
+                <span style="font-size: 0.82rem; color: var(--text-secondary);">Authenticated account identity</span>
+              </div>
+
+              <div id="post-author-guest-fields" class="ew-grid-2">
+                <div class="ew-form-group" style="margin-bottom: 0;">
+                  <label class="ew-label" for="post-author-name">Your Name (Guest optional)</label>
+                  <input
+                    class="ew-input"
+                    id="post-author-name"
+                    name="authorName"
+                    type="text"
+                    maxlength="100"
+                    placeholder="Guest Farmer"
+                  >
+                </div>
+                <div class="ew-form-group" style="margin-bottom: 0;">
+                  <label class="ew-label" for="post-author-role">Your Role (Guest)</label>
+                  <select class="ew-select" id="post-author-role" name="authorRole">
+                    <option value="farmer">Farmer</option>
+                    <option value="expert">Agricultural Expert</option>
+                    <option value="mentor">Mentor</option>
+                    <option value="stakeholder">Stakeholder</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="new-post-alert" class="ew-alert ew-alert-error" hidden style="margin-bottom: 0.9rem;"></div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">
+                All Hindi (UTF-8 Devanagari) and English submissions are saved persistently.
+              </span>
+              <button type="submit" class="ew-btn ew-btn-primary" id="submit-post-btn">Post Question</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="ew-feed-header">
+          <h2 class="ew-feed-title" id="forum-feed-title">Pan-India Discussions</h2>
+          <span class="ew-feed-status" id="forum-posts-status">Loading threads...</span>
+        </div>
+
+        <div id="forum-feed-error" class="ew-alert ew-alert-error" hidden></div>
+
+        <section id="forum-posts-list" class="ew-posts-list" aria-live="polite" aria-label="Forum Threads"></section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ew-footer">
+    <div class="ew-container ew-footer-inner">
+      <div><strong>EcoWings</strong> — Empowering Indian farmers through peer learning, soil health analytics, and precision spraying.</div>
+      <div>Pan-India &amp; 36 State/UT Bilingual Forum (English &amp; हिंदी)</div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/forum.js"></script>
+</body>
+</html>

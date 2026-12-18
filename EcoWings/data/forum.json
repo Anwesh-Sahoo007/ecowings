@@ -1,0 +1,140 @@
+{
+  "database": "forum",
+  "updatedAt": "2026-12-18T05:17:44Z",
+  "postCount": 6,
+  "replyCount": 6,
+  "posts": [
+    {
+      "id": "EW-FP-SEED-006",
+      "channel_id": "tamil-nadu",
+      "title": "Precise Moisture & EC Monitoring for Sugarcane Drip Fertigation",
+      "body": "Combining soil moisture sensors with weekly EC checks prevents salt buildup near the root zone and reduces MOP wastage across red sandy loam plots.",
+      "language": "en",
+      "crop_tag": "Sugarcane",
+      "author_name": "Karthik Subramanian",
+      "author_role": "farmer",
+      "created_at": "2026-12-06T06:50:00Z",
+      "replies": [
+        {
+          "id": "EW-FR-SEED-006",
+          "post_id": "EW-FP-SEED-006",
+          "body": "Great practice — keeping moisture in the 45-70% agronomic zone avoids nutrient leaching below the root zone.",
+          "language": "en",
+          "author_name": "Priya Sharma (EcoWings CRM)",
+          "author_role": "admin",
+          "created_at": "2026-12-06T09:40:00Z"
+        }
+      ]
+    },
+    {
+      "id": "EW-FP-SEED-005",
+      "channel_id": "gujarat",
+      "title": "Improving Black Cotton Soil Drainage & Potassium Balance in Groundnut",
+      "body": "In Saurashtra black cotton soils, excess basal DAP often locks up micronutrients. Checking soil pH and potassium before top-dressing saves cost and improves pod filling.",
+      "language": "en",
+      "crop_tag": "Groundnut",
+      "author_name": "Dr. Anand Patel",
+      "author_role": "expert",
+      "created_at": "2026-12-05T07:45:00Z",
+      "replies": [
+        {
+          "id": "EW-FR-SEED-005",
+          "post_id": "EW-FP-SEED-005",
+          "body": "We also added gypsum at flowering stage as recommended on the Soil Health Dashboard — pod quality improved noticeably.",
+          "language": "en",
+          "author_name": "Meena Devi",
+          "author_role": "mentor",
+          "created_at": "2026-12-05T13:25:00Z"
+        }
+      ]
+    },
+    {
+      "id": "EW-FP-SEED-004",
+      "channel_id": "maharashtra",
+      "title": "कपास और सोयाबीन में पीला मोज़ेक व कीट नियंत्रण के लिए प्रिसिजन ड्रोन छिड़काव",
+      "body": "विदर्भ क्षेत्र में मजदूरों की कमी के कारण समय पर छिड़काव नहीं हो पाता था। ईकोविंग्स ड्रोन सेवा से प्रति एकड़ पानी और रसायन दोनों की बचत हुई और पत्तियों पर एकसमान छिड़काव हुआ।",
+      "language": "hi",
+      "crop_tag": "Cotton",
+      "author_name": "Meena Devi",
+      "author_role": "mentor",
+      "created_at": "2026-12-04T11:20:00Z",
+      "replies": [
+        {
+          "id": "EW-FR-SEED-004",
+          "post_id": "EW-FP-SEED-004",
+          "body": "मीना जी, सुबह 6 से 9 बजे के बीच कम हवा में ड्रोन छिड़काव कराने से पत्तियों पर दवा बेहतर चिपकती है और किसान रसायन के सीधे संपर्क से भी सुरक्षित रहते हैं।",
+          "language": "hi",
+          "author_name": "Ramesh Kumar",
+          "author_role": "farmer",
+          "created_at": "2026-12-04T14:05:00Z"
+        }
+      ]
+    },
+    {
+      "id": "EW-FP-SEED-003",
+      "channel_id": "punjab",
+      "title": "Managing Soil EC and Paddy Stubble Moisture Before Rabi Sowing",
+      "body": "Our recent soil tests in Ludhiana showed slightly elevated EC (1.1 dS/m) and low zinc. Using happy seeder mulching and targeted gypsum/zinc sulphate application helped stabilize pH.",
+      "language": "en",
+      "crop_tag": "Rice",
+      "author_name": "Harpreet Singh",
+      "author_role": "mentor",
+      "created_at": "2026-12-03T10:00:00Z",
+      "replies": [
+        {
+          "id": "EW-FR-SEED-003",
+          "post_id": "EW-FP-SEED-003",
+          "body": "Adding 10 kg/acre Zinc Sulphate only when soil DTPA-Zn is deficient prevents unnecessary salt load.",
+          "language": "en",
+          "author_name": "Dr. Anand Patel",
+          "author_role": "expert",
+          "created_at": "2026-12-03T12:10:00Z"
+        }
+      ]
+    },
+    {
+      "id": "EW-FP-SEED-002",
+      "channel_id": "uttar-pradesh",
+      "title": "गेहूँ में संतुलित NPK और नैनो यूरिया ड्रोन छिड़काव का सही समय क्या है?",
+      "body": "मेरे 3 एकड़ खेत (दोमट मिट्टी, बाराबंकी) में नाइट्रोजन कम और फॉस्फोरस मध्यम है। बुवाई के बाद पहली सिंचाई पर यूरिया की मात्रा कितनी कम की जा सकती है और क्या ड्रोन छिड़काव लाभकारी रहेगा?",
+      "language": "hi",
+      "crop_tag": "Wheat",
+      "author_name": "Ramesh Kumar",
+      "author_role": "farmer",
+      "created_at": "2026-12-02T09:15:00Z",
+      "replies": [
+        {
+          "id": "EW-FR-SEED-002",
+          "post_id": "EW-FP-SEED-002",
+          "body": "रमेश जी, 21–25 दिन (CRI अवस्था) पर पहली सिंचाई के बाद मृदा स्वास्थ्य कार्ड की सिफारिश के अनुसार ही आधी टॉप-ड्रेसिंग यूरिया दें और 35–40 दिन पर नैनो यूरिया ड्रोन छिड़काव करें। इससे 25–30% यूरिया की बचत होगी।",
+          "language": "hi",
+          "author_name": "Dr. Anand Patel",
+          "author_role": "expert",
+          "created_at": "2026-12-02T11:30:00Z"
+        }
+      ]
+    },
+    {
+      "id": "EW-FP-SEED-001",
+      "channel_id": "pan-india",
+      "title": "How to reduce excess Urea usage in Wheat without losing yield?",
+      "body": "Many farmers in our cluster apply 2-3 extra bags of Urea per acre out of habit. With ICAR Soil Health Card testing and Nano Urea foliar drone spraying, we cut chemical nitrogen by 28% while maintaining 21 quintals/acre. Share your field experiences!",
+      "language": "en",
+      "crop_tag": "Wheat",
+      "author_name": "Dr. Anand Patel",
+      "author_role": "expert",
+      "created_at": "2026-12-01T08:30:00Z",
+      "replies": [
+        {
+          "id": "EW-FR-SEED-001",
+          "post_id": "EW-FP-SEED-001",
+          "body": "Verified in our Barabanki FPO — testing soil first cut our basal DAP and urea spend by almost Rs 1,800 per acre.",
+          "language": "en",
+          "author_name": "Ramesh Kumar",
+          "author_role": "farmer",
+          "created_at": "2026-12-01T10:15:00Z"
+        }
+      ]
+    }
+  ]
+}
