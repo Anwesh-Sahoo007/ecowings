@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Partnerships &mdash; EcoWings</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .ew-contact-hero {
+      padding: 2rem 0 1.4rem;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(47, 158, 91, 0.14), transparent 40%),
+        linear-gradient(180deg, rgba(232, 247, 238, 0.65) 0%, rgba(255, 255, 255, 0.96) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ew-contact-hero h1 {
+      margin: 0.35rem 0 0.55rem;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      color: var(--green-900);
+    }
+
+    .ew-contact-hero p {
+      margin: 0;
+      max-width: 700px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .ew-audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+
+    .ew-audience-card {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.05rem;
+      cursor: pointer;
+      transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-family: inherit;
+    }
+
+    .ew-audience-card:hover {
+      border-color: var(--green-500);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .ew-audience-card.is-selected {
+      border-color: var(--green-700);
+      background: rgba(232, 247, 238, 0.85);
+      box-shadow: 0 0 0 3px rgba(27, 122, 67, 0.12);
+    }
+
+    .ew-audience-title {
+      font-weight: 700;
+      color: var(--green-900);
+      font-size: 1rem;
+    }
+
+    .ew-audience-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .ew-contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.95fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .ew-contact-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .ew-desk-item {
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .ew-desk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .ew-desk-email {
+      font-weight: 600;
+      color: var(--green-800);
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .ew-inquiry-confirm-box {
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(232, 247, 238, 0.85);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 1rem;
+    }
+
+    .ew-inquiry-ref {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--green-700);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+    }
+
+    .ew-contact-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ew-crm-inquiry-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .ew-crm-inquiry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .ew-audience-grid,
+      .ew-contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="ew-navbar" class="ew-navbar"></header>
+
+  <main id="ew-main-content">
+    <section class="ew-contact-hero">
+      <div class="ew-container">
+        <div class="ew-ribbon ew-ribbon--green" style="display:inline-flex;padding:0.35rem 0.85rem;font-size:0.84rem;font-weight:600;">
+          Point of Contact &bull; Customers, Investors &amp; Partners
+        </div>
+        <h1>Connect with EcoWings</h1>
+        <p>
+          Whether you are a farmer or FPO exploring soil testing and drone spraying, an investor
+          reviewing our agritech impact, or an institutional partner &mdash; reach the right team
+          directly.
+        </p>
+
+        <div class="ew-audience-grid" role="group" aria-label="Select Inquiry Audience">
+          <button type="button" class="ew-audience-card is-selected" data-inquiry-preset="customer">
+            <span class="ew-badge ew-badge-optimal" style="align-self:flex-start;">Customers &amp; FPOs</span>
+            <span class="ew-audience-title">Field Services &amp; Quotes</span>
+            <span class="ew-audience-desc">
+              Soil testing packages, drone spraying coverage, cluster pricing, and onboarding help.
+            </span>
+          </button>
+
+          <button type="button" class="ew-audience-card" data-inquiry-preset="investor">
+            <span class="ew-badge ew-role-expert" style="align-self:flex-start;">Investors</span>
+            <span class="ew-audience-title">Investor Relations</span>
+            <span class="ew-audience-desc">
+              Request our pitch deck, unit economics, 37-channel regional traction, and roadmap briefings.
+            </span>
+          </button>
+
+          <button type="button" class="ew-audience-card" data-inquiry-preset="partner">
+            <span class="ew-badge ew-role-mentor" style="align-self:flex-start;">Partners</span>
+            <span class="ew-audience-title">Ecosystem Partnerships</span>
+            <span class="ew-audience-desc">
+              KVKs, drone &amp; sensor OEMs, agri-input brands, NGOs, and rural mentorship collaborations.
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ew-section">
+      <div class="ew-container">
+        <div class="ew-contact-tabs" id="contact-mode-tabs" role="tablist" aria-label="Contact Views" hidden>
+          <button type="button" class="ew-btn ew-btn-primary ew-btn-sm" id="tab-inquiry-form" role="tab" aria-selected="true">
+            Send Inquiry
+          </button>
+          <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" id="tab-admin-inquiries" role="tab" aria-selected="false">
+            Admin Inquiry Queue
+          </button>
+        </div>
+
+        <div id="panel-inquiry-form">
+          <div class="ew-contact-layout">
+            <div>
+              <div class="ew-card">
+                <div class="ew-card-header">
+                  <div>
+                    <h2 class="ew-card-title" id="contact-form-heading">Send Us a Message</h2>
+                    <div class="ew-card-subtitle" id="contact-form-subtitle">
+                      Tell us what you need and our team will respond within 1 business day.
+                    </div>
+                  </div>
+                  <span class="ew-badge ew-badge-optimal" id="selected-audience-pill">Customer Inquiry</span>
+                </div>
+                <div class="ew-card-body">
+                  <div id="contact-draft-bar" class="ew-draft-bar" hidden>
+                    <span>Unsaved inquiry draft restored from your last visit.</span>
+                    <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" id="contact-clear-draft-btn">
+                      Clear Draft
+                    </button>
+                  </div>
+
+                  <div id="inquiry-confirm-box" class="ew-inquiry-confirm-box" hidden>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+                      <strong style="color:var(--green-900);font-size:1.05rem;">Inquiry Received</strong>
+                      <span class="ew-inquiry-ref" id="confirm-inq-id">EW-INQ-...</span>
+                    </div>
+                    <p style="margin:0 0 0.75rem;color:var(--text-secondary);font-size:0.93rem;" id="confirm-inq-summary"></p>
+                    <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" id="send-another-inq-btn">
+                      Send Another Inquiry
+                    </button>
+                  </div>
+
+                  <form id="contact-inquiry-form" novalidate>
+                    <div class="ew-form-row">
+                      <div class="ew-field">
+                        <label class="ew-label" for="inq-full-name">Full Name *</label>
+                        <input class="ew-input" id="inq-full-name" name="fullName" type="text" maxlength="120" required placeholder="e.g. Aarav Verma">
+                        <div class="ew-field-error" id="err-inq-fullName"></div>
+                      </div>
+                      <div class="ew-field">
+                        <label class="ew-label" for="inq-type">Inquiry Type *</label>
+                        <select class="ew-select" id="inq-type" name="inquiryType" required>
+                          <option value="customer">Customer / Farm Service Inquiry</option>
+                          <option value="investor">Investor Relations &amp; Pitch Deck</option>
+                          <option value="partner">Strategic Partnership (FPO / KVK / OEM)</option>
+                          <option value="media">Media &amp; General Inquiry</option>
+                        </select>
+                        <div class="ew-field-error" id="err-inq-inquiryType"></div>
+                      </div>
+                    </div>
+
+                    <div class="ew-form-row" style="margin-top:0.85rem;">
+                      <div class="ew-field">
+                        <label class="ew-label" for="inq-email">Email Address *</label>
+                        <input class="ew-input" id="inq-email" name="email" type="email" maxlength="160" required placeholder="you@organization.in">
+                        <div class="ew-field-error" id="err-inq-email"></div>
+                      </div>
+                      <div class="ew-field">
+                        <label class="ew-label" for="inq-phone">Mobile Number (10-digit India, optional)</label>
+                        <input class="ew-input" id="inq-phone" name="phone" type="tel" maxlength="10" placeholder="9876543210">
+                        <div class="ew-field-error" id="err-inq-phone"></div>
+                      </div>
+                    </div>
+
+                    <div class="ew-field" style="margin-top:0.85rem;">
+                      <label class="ew-label" for="inq-subject">Subject *</label>
+                      <input class="ew-input" id="inq-subject" name="subject" type="text" maxlength="160" required placeholder="e.g. Drone spraying demo for 120-acre FPO cluster">
+                      <div class="ew-field-error" id="err-inq-subject"></div>
+                    </div>
+
+                    <div class="ew-field" style="margin-top:0.85rem;">
+                      <label class="ew-label" for="inq-message">Message / Proposal *</label>
+                      <textarea class="ew-textarea" id="inq-message" name="message" rows="4" maxlength="2500" required placeholder="Share your land location, investment focus, or partnership goals..."></textarea>
+                      <div class="ew-field-error" id="err-inq-message"></div>
+                    </div>
+
+                    <details class="ew-advanced-box" style="margin-top:0.95rem;">
+                      <summary>Optional Organization &amp; Callback Preferences</summary>
+                      <div class="ew-form-row" style="margin-top:0.75rem;">
+                        <div class="ew-field">
+                          <label class="ew-label" for="inq-organization">Organization / FPO / Fund Name</label>
+                          <input class="ew-input" id="inq-organization" name="organization" type="text" maxlength="160" placeholder="e.g. GreenHarvest Ventures / Kisan FPO">
+                          <div class="ew-field-error" id="err-inq-organization"></div>
+                        </div>
+                        <div class="ew-field">
+                          <label class="ew-label" for="inq-state">State / Region</label>
+                          <input class="ew-input" id="inq-state" name="state" type="text" maxlength="80" placeholder="e.g. Maharashtra, Uttar Pradesh">
+                          <div class="ew-field-error" id="err-inq-state"></div>
+                        </div>
+                      </div>
+                      <div class="ew-field" style="margin-top:0.75rem;">
+                        <label class="ew-label" for="inq-pref">Preferred Contact Method</label>
+                        <select class="ew-select" id="inq-pref" name="preferredContact">
+                          <option value="email">Email</option>
+                          <option value="phone">Phone Call</option>
+                          <option value="either">Either Email or Phone</option>
+                        </select>
+                      </div>
+                    </details>
+
+                    <div style="margin-top:1.1rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                      <button type="submit" class="ew-btn ew-btn-primary" id="contact-submit-btn">
+                        Submit Inquiry
+                      </button>
+                      <span style="font-size:0.84rem;color:var(--text-muted);">
+                        Stored in EcoWings CRM &bull; UTF-8 English &amp; हिंदी supported
+                      </span>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <aside class="ew-contact-sidebar" aria-label="Direct Contact Channels">
+              <div class="ew-card">
+                <div class="ew-card-header">
+                  <h3 class="ew-card-title">Direct Desks</h3>
+                  <span class="ew-badge ew-badge-optimal">India Operations</span>
+                </div>
+                <div class="ew-card-body" style="display:flex;flex-direction:column;gap:0.75rem;">
+                  <div class="ew-desk-item">
+                    <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Customers &amp; Farmers</span>
+                    <div class="ew-desk-row">
+                      <span class="ew-desk-email">support@ecowings.in</span>
+                      <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-copy-text="support@ecowings.in">Copy</button>
+                    </div>
+                    <span style="font-size:0.85rem;color:var(--text-secondary);">Helpline: +91 1800-555-0192 (Mon&ndash;Sat, 8 AM &ndash; 7 PM IST)</span>
+                  </div>
+
+                  <div class="ew-desk-item">
+                    <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Investor Relations</span>
+                    <div class="ew-desk-row">
+                      <span class="ew-desk-email">investors@ecowings.in</span>
+                      <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-copy-text="investors@ecowings.in">Copy</button>
+                    </div>
+                    <span style="font-size:0.85rem;color:var(--text-secondary);">Pitch deck, unit economics, and regional expansion metrics.</span>
+                  </div>
+
+                  <div class="ew-desk-item">
+                    <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Partnerships &amp; FPOs</span>
+                    <div class="ew-desk-row">
+                      <span class="ew-desk-email">partnerships@ecowings.in</span>
+                      <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" data-copy-text="partnerships@ecowings.in">Copy</button>
+                    </div>
+                    <span style="font-size:0.85rem;color:var(--text-secondary);">FPO clusters, KVK pilots, drone OEMs, and rural mentor networks.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ew-card">
+                <div class="ew-card-header">
+                  <h3 class="ew-card-title">Quick Self-Service</h3>
+                </div>
+                <div class="ew-card-body" style="display:flex;flex-direction:column;gap:0.55rem;">
+                  <a class="ew-btn ew-btn-secondary" href="/booking" style="justify-content:center;">Book Soil Test / Drone Spray</a>
+                  <a class="ew-btn ew-btn-outline" href="/soil-dashboard" style="justify-content:center;">Try Soil Health Dashboard</a>
+                  <a class="ew-btn ew-btn-outline" href="/forum" style="justify-content:center;">Join Community Forum</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="panel-admin-inquiries" hidden>
+          <div class="ew-card">
+            <div class="ew-card-header">
+              <div>
+                <h2 class="ew-card-title">Admin Inquiry &amp; Partnership Queue</h2>
+                <div class="ew-card-subtitle">Review incoming customer, investor, and partner inquiries.</div>
+              </div>
+              <button type="button" class="ew-btn ew-btn-outline ew-btn-sm" id="crm-inq-refresh-btn">Refresh</button>
+            </div>
+            <div class="ew-card-body">
+              <div class="ew-form-row" style="margin-bottom:1rem;">
+                <div class="ew-field">
+                  <label class="ew-label" for="crm-inq-filter-type">Audience</label>
+                  <select class="ew-select" id="crm-inq-filter-type">
+                    <option value="">All Audiences</option>
+                    <option value="customer">Customer</option>
+                    <option value="investor">Investor</option>
+                    <option value="partner">Partner</option>
+                    <option value="media">Media &amp; General</option>
+                  </select>
+                </div>
+                <div class="ew-field">
+                  <label class="ew-label" for="crm-inq-filter-status">Status</label>
+                  <select class="ew-select" id="crm-inq-filter-status">
+                    <option value="">All Statuses</option>
+                    <option value="New">New</option>
+                    <option value="In Review">In Review</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Archived">Archived</option>
+                  </select>
+                </div>
+                <div class="ew-field">
+                  <label class="ew-label" for="crm-inq-search">Search</label>
+                  <input class="ew-input" id="crm-inq-search" type="search" placeholder="Name, org, subject, ID...">
+                </div>
+              </div>
+
+              <div id="crm-inq-list" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ew-footer">
+    <div class="ew-container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;">
+      <div><strong>EcoWings</strong> &mdash; Sustainable Indian Agriculture</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;font-size:0.9rem;">
+        <a href="/">Home</a>
+        <a href="/forum">Community Forum</a>
+        <a href="/soil-dashboard">Soil Dashboard</a>
+        <a href="/booking">Book Service</a>
+        <a href="/contact">Contact &amp; Partners</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/contact.js"></script>
+</body>
+</html>
